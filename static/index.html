@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternal — AI-Powered Meeting Memory & Research Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-infinity logo-icon"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Eternal</h1>
+                    <span>Meeting Assistant</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#dashboard" class="menu-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#calendar" class="menu-item" data-tab="calendar">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <span>Calendar Sync</span>
+                </a>
+                <a href="#meetings" class="menu-item" data-tab="meetings">
+                    <i class="fa-regular fa-handshake"></i>
+                    <span>Meetings</span>
+                </a>
+                <a href="#memento" class="menu-item" data-tab="memento">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>Memento Memory</span>
+                </a>
+                <a href="#actions" class="menu-item" data-tab="actions">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Action Items</span>
+                </a>
+                <a href="#stakeholders" class="menu-item" data-tab="stakeholders">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Stakeholders</span>
+                </a>
+                <a href="#crawler" class="menu-item" data-tab="crawler">
+                    <i class="fa-solid fa-spider"></i>
+                    <span>Research Lab</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-indicator active"></div>
+                    <span>Eternal Engine Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h2 id="page-title">Dashboard Overview</h2>
+                    <p id="page-subtitle">Welcome back, here is your context summary.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="api-badges">
+                        <span class="api-badge" id="badge-gemini">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> OpenRouter AI
+                        </span>
+                        <span class="api-badge" id="badge-firecrawl">
+                            <i class="fa-solid fa-spider"></i> Firecrawl
+                        </span>
+                    </div>
+                    <button class="btn btn-primary" onclick="showCreateMeetingModal()">
+                        <i class="fa-solid fa-plus"></i> New Meeting
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Screens (Toggled by JS) -->
+            <div class="content-body">
+                
+                <!-- 1. DASHBOARD TAB -->
+                <section id="tab-dashboard" class="tab-panel active">
+                    <!-- Dashboard Grid -->
+                    <div class="dashboard-hero">
+                        <div class="hero-content">
+                            <span class="pill-highlight">Next Up</span>
+                            <h3 id="hero-meeting-title">Sarah Jenkins 1-on-1: Q3 Priorities</h3>
+                            <p id="hero-meeting-desc">Weekly sync to align on design contracts, Q3 roadmap, and review mobile layouts.</p>
+                            <div class="hero-meta">
+                                <span><i class="fa-regular fa-clock"></i> <span id="hero-meeting-time">Today, 09:00 AM</span></span>
+                                <span><i class="fa-solid fa-users"></i> Sarah Jenkins</span>
+                            </div>
+                            <div class="hero-actions">
+                                <button class="btn btn-glass" id="hero-btn-research" onclick="goToMeetingDetailsFromHero()">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Open Preparation Brief
+                                </button>
+                                <button class="btn btn-primary" id="hero-btn-crawl" onclick="runHeroCrawl()">
+                                    <i class="fa-solid fa-spider"></i> Trigger Pre-Meeting Crawl
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="glow-orb purple"></div>
+                            <div class="glow-orb blue"></div>
+                            <i class="fa-solid fa-infinity background-symbol"></i>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fa-solid fa-handshake"></i></div>
+                            <div class="stat-details">
+                                <h4 id="stat-meetings">0</h4>
+                                <span>Meetings Logged</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-brain"></i></div>
+                            <div class="stat-details">
+                                <h4 id="stat-memories">0</h4>
+                                <span>Memento Memories</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-list-check"></i></div>
+                            <div class="stat-details">
+                                <h4 id="stat-actions">0</h4>
+                                <span>Pending Tasks</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-details">
+                                <h4 id="stat-stakeholders">0</h4>
+                                <span>Stakeholders</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Split List Layout -->
+                    <div class="dashboard-split">
+                        <!-- Recent Memories -->
+                        <div class="split-card glass-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-brain"></i> Recent Memento Memories</h3>
+                                <a href="#memento" onclick="switchTab('memento')" class="view-all-link">View Store</a>
+                            </div>
+                            <div class="memory-list" id="dashboard-memories">
+                                <!-- Loaded dynamically -->
+                                <p class="placeholder-text">No memories recorded yet.</p>
+                            </div>
+                        </div>
+
+                        <!-- Pending Action Items -->
+                        <div class="split-card glass-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-list-check"></i> Urgent Actions</h3>
+                                <a href="#actions" onclick="switchTab('actions')" class="view-all-link">View Board</a>
+                            </div>
+                            <div class="action-list" id="dashboard-actions">
+                                <!-- Loaded dynamically -->
+                                <p class="placeholder-text">All caught up! No pending items.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. CALENDAR SYNC TAB -->
+                <section id="tab-calendar" class="tab-panel">
+                    <div class="glass-card full-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Google Calendar Sync Hub</h3>
+                                <p class="subtitle">Connect your calendar or sync pre-loaded meeting logs to build pre-meeting dossiers.</p>
+                            </div>
+                            <button class="btn btn-secondary" onclick="fetchCalendarEvents()">
+                                <i class="fa-solid fa-arrows-rotate"></i> Refresh Schedule
+                            </button>
+                        </div>
+
+                        <div class="calendar-layout">
+                            <div class="calendar-list-panel">
+                                <h4>Detected Upcoming Schedule</h4>
+                                <div class="calendar-events" id="calendar-events-list">
+                                    <!-- Dynamic elements -->
+                                </div>
+                            </div>
+                            
+                            <div class="calendar-settings-panel">
+                                <h4>Google OAuth API Integration</h4>
+                                <p class="panel-desc">To synchronize live meetings directly from your work calendar, configure your API client secrets.</p>
+                                
+                                <form id="calendar-config-form" class="config-form">
+                                    <div class="form-group">
+                                        <label for="client-id">Google Client ID</label>
+                                        <input type="text" id="client-id" placeholder="Paste your client ID from GCP Console" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="client-secret">Google Client Secret</label>
+                                        <input type="password" id="client-secret" placeholder="••••••••••••••••••••••••" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="redirect-uri">Authorized Redirect URI</label>
+                                        <input type="text" id="redirect-uri" value="http://localhost:8000/calendar/callback" readonly class="form-input readonly">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        <i class="fa-brands fa-google"></i> Connect Google Calendar
+                                    </button>
+                                </form>
+                                <div class="integration-notice">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>Note: By default, Eternal runs in Sandbox mode with a functional mock calendar pipeline so you can test Firecrawl research and Memento memories immediately.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. MEETINGS TAB -->
+                <section id="tab-meetings" class="tab-panel">
+                    <div class="meetings-workspace">
+                        <!-- Left Panel: Meetings list -->
+                        <div class="meetings-sidebar glass-card">
+                            <div class="meetings-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="meeting-filter" placeholder="Filter meetings..." onkeyup="filterMeetingsList()">
+                            </div>
+                            
+                            <div class="meetings-list-container">
+                                <h5>Upcoming Meetings</h5>
+                                <div class="meetings-list-group" id="upcoming-meetings-list">
+                                    <!-- Dynamic -->
+                                </div>
+                                <h5 class="mt-4">Completed Meetings</h5>
+                                <div class="meetings-list-group" id="completed-meetings-list">
+                                    <!-- Dynamic -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Meeting workspace -->
+                        <div class="meetings-detail-panel glass-card" id="meeting-detail-view">
+                            <div class="no-meeting-selected">
+                                <i class="fa-solid fa-infinity logo-icon-large"></i>
+                                <h3>Select a meeting from the list</h3>
+                                <p>Generate agendas, view pre-meeting news crawls, add transcripts, and review stakeholder constraints.</p>
+                            </div>
+                            
+                            <!-- Meeting Workspace Content (populated by JS) -->
+                            <div class="meeting-details-content hide" id="meeting-details-content">
+                                <div class="details-header">
+                                    <div class="header-main">
+                                        <span class="badge" id="detail-status">Upcoming</span>
+                                        <h3 id="detail-title">Project Eternal Kickoff</h3>
+                                        <p id="detail-desc">Initial meeting to discuss setup...</p>
+                                        <div class="detail-meta">
+                                            <span><i class="fa-regular fa-calendar"></i> <span id="detail-date">Monday, June 29</span></span>
+                                            <span id="detail-url-container"><i class="fa-solid fa-link"></i> <a href="#" target="_blank" id="detail-research-url">docs.firecrawl.dev</a></span>
+                                        </div>
+                                    </div>
+                                    <div class="header-buttons">
+                                        <button class="btn btn-danger" onclick="deleteCurrentMeeting()">
+                                            <i class="fa-regular fa-trash-can"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Meeting Workspace Tabs -->
+                                <div class="meeting-tab-headers">
+                                    <button class="meeting-tab-btn active" data-meet-tab="agenda">Contextual Agenda</button>
+                                    <button class="meeting-tab-btn" data-meet-tab="research">Pre-meeting Research</button>
+                                    <button class="meeting-tab-btn" data-meet-tab="notes">Transcripts & Notes</button>
+                                </div>
+
+                                <div class="meeting-tab-body">
+                                    
+                                    <!-- Workspace Tab: Contextual Agenda -->
+                                    <div class="meeting-tab-content active" id="meet-tab-agenda">
+                                        <div class="agenda-toolbar">
+                                            <p><i class="fa-solid fa-brain"></i> Compiles Web research, Stakeholder expectations, and Memento memory logs.</p>
+                                            <button class="btn btn-primary" id="btn-generate-agenda" onclick="generateAgenda()">
+                                                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Agenda
+                                            </button>
+                                        </div>
+                                        <div class="markdown-container" id="agenda-markdown">
+                                            <div class="empty-markdown">
+                                                <i class="fa-solid fa-file-pen"></i>
+                                                <p>No agenda generated. Click <strong>Generate Agenda</strong> to build a personalized meeting dossier using Gemini AI.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Workspace Tab: Research -->
+                                    <div class="meeting-tab-content" id="meet-tab-research">
+                                        <div class="research-settings">
+                                            <div class="form-group flex-grow">
+                                                <label for="meet-research-url-input">Research / News / Project URL</label>
+                                                <div class="input-with-action">
+                                                    <input type="text" id="meet-research-url-input" placeholder="e.g. https://news.ycombinator.com" class="form-input">
+                                                    <button class="btn btn-secondary" onclick="runMeetingCrawl()">
+                                                        <i class="fa-solid fa-spider"></i> Crawl Website
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="research-status-bar hide" id="research-loading-bar">
+                                            <div class="spinner"></div>
+                                            <span>Firecrawl and Gemini are gathering details... This may take up to 20 seconds.</span>
+                                        </div>
+
+                                        <div class="research-output" id="research-output-content">
+                                            <!-- Dynamic -->
+                                            <div class="empty-markdown">
+                                                <i class="fa-solid fa-globe"></i>
+                                                <p>Configure a research URL and click <strong>Crawl Website</strong> to ingest content before the meeting.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Workspace Tab: Notes -->
+                                    <div class="meeting-tab-content" id="meet-tab-notes">
+                                        <div class="notes-workspace">
+                                            <div class="notes-input-pane">
+                                                <h4>Meeting Transcript / Raw Discussion Notes</h4>
+                                                <textarea id="meeting-transcript-input" placeholder="Paste meeting transcript or raw shorthand notes here..." class="notes-textarea"></textarea>
+                                                <div class="notes-actions">
+                                                    <button class="btn btn-secondary" onclick="saveMeetingNotes()">Save Notes</button>
+                                                    <button class="btn btn-success" id="btn-process-transcript" onclick="processMeetingTranscript()">
+                                                        <i class="fa-solid fa-brain"></i> Complete Meeting & Extract Memory
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="notes-results-pane hide" id="notes-results-view">
+                                                <h4>Processed Meeting Summary</h4>
+                                                <div class="summary-box" id="completed-summary-text">
+                                                    <!-- Dynamic -->
+                                                </div>
+                                                
+                                                <div class="extracted-elements">
+                                                    <div class="extracted-col">
+                                                        <h5><i class="fa-solid fa-brain text-purple"></i> Extracted Memories</h5>
+                                                        <ul class="extracted-list" id="extracted-memories-list">
+                                                            <!-- Dynamic -->
+                                                        </ul>
+                                                    </div>
+                                                    <div class="extracted-col">
+                                                        <h5><i class="fa-solid fa-list-check text-green"></i> Action Items</h5>
+                                                        <ul class="extracted-list" id="extracted-actions-list">
+                                                            <!-- Dynamic -->
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. MEMENTO MEMORY TAB -->
+                <section id="tab-memento" class="tab-panel">
+                    <div class="glass-card full-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Memento Memory Store</h3>
+                                <p class="subtitle">Unified repository of facts, decisions, and constraints spanning all meetings.</p>
+                            </div>
+                        </div>
+
+                        <div class="memento-toolbar">
+                            <div class="memento-search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="memento-search-input" placeholder="Semantic search past meeting context... (e.g. Kubernetes delays, caching proposals)" onkeyup="triggerMemorySearch()">
+                            </div>
+                            <button class="btn btn-primary" onclick="showAddMemoryModal()">
+                                <i class="fa-solid fa-plus"></i> Add Manual Memory
+                            </button>
+                        </div>
+
+                        <div class="memento-grid" id="memento-items-grid">
+                            <!-- Dynamic elements -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. ACTION ITEMS TAB -->
+                <section id="tab-actions" class="tab-panel">
+                    <div class="glass-card full-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Action Items Tracker</h3>
+                                <p class="subtitle">Assign, schedule, and complete items extracted from meeting transcripts.</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="showAddActionModal()">
+                                <i class="fa-solid fa-plus"></i> Add Action Item
+                            </button>
+                        </div>
+
+                        <div class="actions-board-tabs">
+                            <button class="action-board-btn active" id="action-tab-pending" onclick="toggleActionBoardTab('pending')">Pending Tasks</button>
+                            <button class="action-board-btn" id="action-tab-completed" onclick="toggleActionBoardTab('completed')">Completed Archive</button>
+                        </div>
+
+                        <div class="action-items-list" id="action-items-container">
+                            <!-- Dynamic lists -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. STAKEHOLDERS TAB -->
+                <section id="tab-stakeholders" class="tab-panel">
+                    <div class="stakeholders-layout">
+                        <!-- Left pane: Grid of cards -->
+                        <div class="stakeholders-grid-container">
+                            <div class="grid-header">
+                                <h3>Stakeholders Directory</h3>
+                                <button class="btn btn-primary" onclick="showAddStakeholderModal()">
+                                    <i class="fa-solid fa-plus"></i> Add Stakeholder
+                                </button>
+                            </div>
+                            
+                            <div class="stakeholders-grid" id="stakeholders-cards-grid">
+                                <!-- Dynamic stakeholder cards -->
+                            </div>
+                        </div>
+
+                        <!-- Right pane: Preferences Profile Detail -->
+                        <div class="stakeholder-detail-panel glass-card" id="stakeholder-profile-panel">
+                            <div class="no-stakeholder-selected">
+                                <i class="fa-solid fa-id-card logo-icon-large"></i>
+                                <h3>Select a Stakeholder</h3>
+                                <p>Review communication preferences, custom constraints, and specific expectations before entering meetings.</p>
+                            </div>
+                            
+                            <!-- Profile details (populated by JS) -->
+                            <div class="stakeholder-profile-content hide" id="stakeholder-profile-content">
+                                <div class="profile-header">
+                                    <div class="avatar-large" id="profile-avatar">S</div>
+                                    <div class="profile-title-details">
+                                        <h3 id="profile-name">Sarah Jenkins</h3>
+                                        <span id="profile-role">VP of Product</span>
+                                        <span class="profile-email" id="profile-email">sarah.j@company.com</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="profile-section">
+                                    <h4><i class="fa-solid fa-heart text-purple"></i> Communication Style & Preferences</h4>
+                                    <textarea id="profile-preferences-input" class="profile-textarea" placeholder="Describe the stakeholder's style, preferences, triggers, or pet peeves..."></textarea>
+                                </div>
+
+                                <div class="profile-section">
+                                    <h4><i class="fa-regular fa-comment-dots text-blue"></i> General Notes & Context</h4>
+                                    <textarea id="profile-notes-input" class="profile-textarea" placeholder="Log details like personal notes, key project interactions, or background stories..."></textarea>
+                                </div>
+
+                                <div class="profile-actions">
+                                    <button class="btn btn-secondary" onclick="saveStakeholderProfile()">Save Changes</button>
+                                    <button class="btn btn-danger" onclick="deleteCurrentStakeholder()">Delete Stakeholder</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. RESEARCH LAB (CRAWLER PLAYGROUND) -->
+                <section id="tab-crawler" class="tab-panel">
+                    <div class="crawler-playground-layout glass-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Pre-meeting Research Lab</h3>
+                                <p class="subtitle">Test the Firecrawl scraper on any public URL to extract raw markdown and run Gemini-powered intelligence summaries.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="crawler-input-bar">
+                            <input type="text" id="crawler-url-input" placeholder="Enter target website or news URL (e.g. https://stripe.com/newsroom)" class="form-input flex-grow">
+                            <button class="btn btn-primary" onclick="runStandaloneCrawl()">
+                                <i class="fa-solid fa-spider"></i> Scrape & Analyze Webpage
+                            </button>
+                        </div>
+                        
+                        <div class="research-status-bar hide" id="crawler-loading-bar">
+                            <div class="spinner"></div>
+                            <span>Crawling URL and extracting clean markdown using Firecrawl... Synthesizing context with Gemini...</span>
+                        </div>
+
+                        <div class="crawler-results-grid hide" id="crawler-results-view">
+                            <!-- Left: Summary -->
+                            <div class="crawler-column glass-card">
+                                <h4><i class="fa-solid fa-wand-magic-sparkles text-purple"></i> Gemini Intelligence Summary</h4>
+                                <div class="crawler-output-box markdown-container" id="crawler-summary-output">
+                                    <!-- Rendered markdown -->
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Raw Markdown -->
+                            <div class="crawler-column glass-card">
+                                <h4><i class="fa-solid fa-code text-blue"></i> Extracted Markdown (Firecrawl Content)</h4>
+                                <pre class="crawler-output-box code-box" id="crawler-markdown-output">
+                                    <!-- Extracted markdown code -->
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+      MODALS & OVERLAYS
+    ───────────────────────────────────────────────────────────── -->
+
+    <!-- Add Meeting Modal -->
+    <div class="modal-overlay" id="modal-meeting">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3>Schedule / Record New Meeting</h3>
+                <button class="close-btn" onclick="hideModal('modal-meeting')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="create-meeting-form">
+                    <div class="form-group">
+                        <label for="meet-title">Meeting Title *</label>
+                        <input type="text" id="meet-title" required placeholder="e.g. Tech Stack Sync & Architecture Checkin" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="meet-desc">Description</label>
+                        <textarea id="meet-desc" placeholder="Agenda outline or meeting notes details..." class="form-input textarea-small"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="meet-date">Date & Time *</label>
+                            <input type="datetime-local" id="meet-date" required class="form-input">
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="meet-status">Initial Status</label>
+                            <select id="meet-status" class="form-input">
+                                <option value="upcoming">Upcoming (Requires prep)</option>
+                                <option value="completed">Completed (Has transcript/notes)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="meet-url">Pre-meeting Research Link (Website/News/Docs)</label>
+                        <input type="url" id="meet-url" placeholder="https://company-newsroom.com or https://docs.lib.org" class="form-input">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="hideModal('modal-meeting')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Meeting</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Memory Modal -->
+    <div class="modal-overlay" id="modal-memory">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3>Store New Memento Memory</h3>
+                <button class="close-btn" onclick="hideModal('modal-memory')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="create-memory-form">
+                    <div class="form-group">
+                        <label for="mem-content">Memory Content / Key Fact *</label>
+                        <textarea id="mem-content" required placeholder="e.g. Sarah prefers all updates summarized in bullet points, no slides." class="form-input textarea-small"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="mem-category">Category</label>
+                            <select id="mem-category" class="form-input">
+                                <option value="general">General</option>
+                                <option value="project">Project Update</option>
+                                <option value="technical">Technical Decision</option>
+                                <option value="stakeholder">Stakeholder Preference</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="mem-meeting">Associated Meeting (Optional)</label>
+                            <select id="mem-meeting" class="form-input">
+                                <option value="">None (Independent memory)</option>
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="hideModal('modal-memory')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save to Memento</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Action Item Modal -->
+    <div class="modal-overlay" id="modal-action">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3>Add Action Item</h3>
+                <button class="close-btn" onclick="hideModal('modal-action')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="create-action-form">
+                    <div class="form-group">
+                        <label for="act-desc">Task Description *</label>
+                        <input type="text" id="act-desc" required placeholder="e.g. Setup Redis cache container" class="form-input">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="act-assignee">Assignee</label>
+                            <input type="text" id="act-assignee" placeholder="e.g. David Chen" class="form-input">
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="act-due">Due Date</label>
+                            <input type="date" id="act-due" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="act-meeting">Associate with Meeting</label>
+                        <select id="act-meeting" class="form-input">
+                            <option value="">None</option>
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="hideModal('modal-action')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Stakeholder Modal -->
+    <div class="modal-overlay" id="modal-stakeholder">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3>Add Stakeholder Profile</h3>
+                <button class="close-btn" onclick="hideModal('modal-stakeholder')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="create-stakeholder-form">
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="st-name">Full Name *</label>
+                            <input type="text" id="st-name" required placeholder="e.g. Sarah Jenkins" class="form-input">
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="st-role">Job Title / Role</label>
+                            <input type="text" id="st-role" placeholder="e.g. VP of Product" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="st-email">Email Address</label>
+                        <input type="email" id="st-email" placeholder="sarah.j@company.com" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="st-preferences">Style & Meeting Preferences</label>
+                        <textarea id="st-preferences" placeholder="e.g. Focuses on timelines, hates details..." class="form-input textarea-small"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="st-notes">Personal Background / General Notes</label>
+                        <textarea id="st-notes" placeholder="e.g. Met at TechCorp, Q3 launch priority..." class="form-input textarea-small"></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="hideModal('modal-stakeholder')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Profile</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>
